@@ -36,6 +36,21 @@ impl CardValue {
             CardValue::King
         ]
     }
+
+    pub fn value(&self) -> u32 {
+        match self {
+            CardValue::Ace => 11, // Ace can be 1 or 11, but we'll use 11 for simplicity
+            CardValue::Two => 2,
+            CardValue::Three => 3,
+            CardValue::Four => 4,
+            CardValue::Five => 5,
+            CardValue::Six => 6,
+            CardValue::Seven => 7,
+            CardValue::Eight => 8,
+            CardValue::Nine => 9,
+            CardValue::Ten | CardValue::Jack | CardValue::Queen | CardValue::King => 10,
+        }
+    }
 }
 
 impl fmt::Display for CardValue {
