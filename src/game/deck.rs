@@ -1,4 +1,4 @@
-use core::fmt;
+use core::{fmt, panic};
 use rand::seq::SliceRandom;
 use rand::thread_rng;
 
@@ -30,8 +30,12 @@ impl Deck {
         Self { cards }
     }
 
-    pub fn deal_card(&mut self) -> Option<Card> {
-        self.cards.pop()
+    pub fn deal_card(&mut self) -> Card {
+        if self.cards.is_empty() {
+            panic!("O baralho está vazio, não é possível receber mais cartas.");
+        }
+        let card: Card = self.cards.pop().unwrap();
+        return card;
     }
 }
 
