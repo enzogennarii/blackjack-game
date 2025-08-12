@@ -6,7 +6,8 @@ use crate::game::player::Player;
 
 fn main() {
     let player_name = ask_string("Digite o seu nickname: ");
-    let player = Player::new(player_name);
+    let starting_chips: u32 = 1000;
+    let player = Player::new(player_name, starting_chips);
 
     let mut blackjack_game = Game::new(player);
     blackjack_game.start();
