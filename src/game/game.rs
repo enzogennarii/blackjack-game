@@ -27,14 +27,13 @@ impl Game {
         println!();
         println!("Iniciando jogo de BlackJack! 🃏");
         println!("Bem-vindo {}!", self.player.name);
-        println!("Você começa com {} fichas.", self.player.chips);
-        println!();
+        println!("Iniciando a mesa com {} fichas.", self.player.chips);
 
         loop {
             println!();
 
             if self.player.chips <= 0 {
-                println!("Suas fichas acabaram, sua diversão acabou!");
+                println!("Você não tem mais fichas, sua diversão acabou!");
                 break;
             }
             println!("Você tem {} fichas.", self.player.chips);
@@ -79,7 +78,7 @@ impl Game {
         println!("Iniciando nova mão de BlackJack! 🃏");
 
         let new_full_deck = Deck::new();
-        let mut current_hand = Hand::new(new_full_deck);
+        let mut current_hand = Hand::new(&mut self.player, new_full_deck);
         current_hand.play_hand();
 
         self.hand_running = false;
