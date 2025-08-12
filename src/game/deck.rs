@@ -1,3 +1,7 @@
+use core::fmt;
+use rand::seq::SliceRandom;
+use rand::thread_rng;
+
 use crate::game::card::Card;
 use crate::game::card_value::CardValue;
 use crate::game::suit::Suit;
@@ -8,14 +12,34 @@ pub struct Deck {
 
 impl Deck {
     pub fn new() -> Self {
+        Self::shuffle()
+    }
+
+    pub fn shuffle() -> Self {
+        println!("Embaralhando o baralho...");
         let mut cards = Vec::new();
         for suit in Suit::all() {
             for value in CardValue::all() {
                 let card = Card::new(suit, value);
-                println!("Adicionando carta: {}", card);
                 cards.push(card);
             }
         }
+        let mut rng = thread_rng();
+        cards.shuffle(&mut rng);
+        println!("Baralho embaralhado com sucesso!");
         Self { cards }
+    }
+
+    pub fn deal_card(&mut self) -> Option<Card> {
+        self.cards.pop()
+    }
+}
+
+impl fmt::Display for Deck {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        for card in &self.cards {
+            write!(f, "{} ", card)?;
+        }
+        Ok(())
     }
 }
